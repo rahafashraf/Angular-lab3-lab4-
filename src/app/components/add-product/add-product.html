@@ -1,0 +1,48 @@
+<div class="add-container">
+  <h2>Add New Product</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" formControlName="name" placeholder="Product name...">
+      <div class="error-msg" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+        Name is required (min 3 characters)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Price</label>
+      <input type="number" formControlName="price">
+      <div class="error-msg" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+        Valid price is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select formControlName="categoryId">
+        <option value="" disabled>Select a category</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" formControlName="quantity">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-save" [disabled]="productForm.invalid">
+        Save Product
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+
+    <p class="status-text" *ngIf="productForm.invalid">
+      Form is invalid — Save button is disabled until all fields pass validation.
+    </p>
+  </form>
+</div>

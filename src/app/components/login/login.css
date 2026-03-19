@@ -1,0 +1,32 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+}
+
+
+
+h2 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+p {
+  color: #b0bec5;
+  margin-bottom: 2rem;
+}
+
+.btn-login {
+  width: 50%;
+  padding: 1rem;
+  background: #421c83;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+

@@ -1,0 +1,13 @@
+<div class="products-list">
+  @for (p of products; track p.id) {
+    <app-product-card
+      [product]="p"
+      [class.warning-row]="p.quantity === 1"
+      [class.sold-out-card]="p.quantity === 0"
+      (bought)="onBuy($event)"
+      (viewed)="onView($event)">
+    </app-product-card>
+  } @empty {
+    <p>No products found in the server!</p>
+  }
+</div>

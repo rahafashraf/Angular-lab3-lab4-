@@ -1,0 +1,38 @@
+<div class="detail-container">
+  <div class="actions-row">
+    <button class="btn-back" (click)="goBack()">← Back to Products</button>
+  </div>
+
+  @if (product$ | async; as product) {
+    <div class="product-content">
+      <h1 class="product-title">{{ product.name }}</h1>
+
+      <div class="product-meta">
+        <span class="meta-item">{{ product.price | currency }}</span>
+        <span class="meta-item">{{ product.quantity }} in stock</span>
+        <span class="meta-item">{{ product.date | date:'mediumDate' }}</span>
+      </div>
+
+      <p class="description">
+        Top-of-the-line smartphone with high-end features and advanced technology.
+      </p>
+
+      <div class="action-buttons">
+        <button class="btn-buy"
+                [disabled]="product.quantity === 0"
+                (click)="buyNow()">
+          {{ product.quantity > 0 ? 'Buy Now' : 'Out of Stock' }}
+        </button>
+
+        <button class="btn-delete" (click)="deleteProduct()">
+          Delete Product
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="loading-state">
+      <h2>Loading product details...</h2>
+      <p>Please wait while we fetch the information from the server.</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,89 @@
+:host {
+    display: block;
+    background-color: #12122b;
+    color: #ffffff;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.catalog-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h2.title {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #5d5d7e;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.product-card {
+    background-color: #1e1e3f;
+    border: 1px solid #2d2d50;
+    border-radius: 12px;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.warning-row {
+    text-decoration: underline;
+    text-decoration-color: #ffa500;
+    text-decoration-thickness: 2px;
+}
+.sold-out-card {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+}
+
+.product-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-meta {
+    color: #8a8aab;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 10px;
+}
+
+/* الـ Buttons */
+.product-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-buy, .btn-view {
+    background: none;
+    border: none;
+    color: #8a8aab;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.btn-buy:hover, .btn-view:hover {
+    color: #fff;
+}
+
+.sold-out-text {
+    color: #4a4a6a;
+    font-weight: bold;
+}

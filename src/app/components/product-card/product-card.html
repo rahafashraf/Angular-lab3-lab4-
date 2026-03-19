@@ -1,0 +1,28 @@
+<div class="product-card" [class.sold-out]="product.quantity === 0">
+  <div class="product-info">
+    <h3 class="product-name">{{ product.name }}</h3>
+    <div class="product-meta">
+      <span class="category">{{ product.category }}</span>
+      <span class="divider">•</span>
+      <span class="price">{{ product.price | currency }}</span>
+      <span class="divider" *ngIf="product.quantity > 0">•</span>
+
+      @if (product.quantity === 1) {
+        <span class="status warning">Last item!</span>
+      } @else if (product.quantity > 1) {
+        <span class="date">{{ product.releaseDate }}</span>
+      } @else {
+        <span class="status danger">Out of stock</span>
+      }
+    </div>
+  </div>
+
+  <div class="product-actions">
+    @if (product.quantity > 0) {
+      <button class="btn-buy" (click)="onBuy()">Buy</button>
+      <button class="btn-view" [routerLink]="['/products', product.id]">View →</button>
+    } @else {
+      <span class="sold-out-text">Sold Out</span>
+    }
+  </div>
+</div>

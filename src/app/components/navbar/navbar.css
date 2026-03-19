@@ -1,0 +1,53 @@
+.navbar {
+    background-color: #d10024;
+    height: 70px; /* زودنا الطول شوية */
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    height: 70px; /* نفس طول الناف بار عشان الخط يظبط */
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    opacity: 0.8;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.nav-links li a.active {
+    opacity: 1;
+    border-bottom: 3px solid white; 
+}

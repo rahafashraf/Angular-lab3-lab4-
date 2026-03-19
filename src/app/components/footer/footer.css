@@ -1,0 +1,17 @@
+footer {
+    background-color: #0f0f23;
+    padding: 40px 0;
+    border-top: 1px solid #2d2d50;
+    text-align: center;
+    width: 100%;
+}
+
+footer p {
+    color: #8a8aab;
+    font-size: 14px;
+    margin: 0;
+}
+
+footer .heart {
+    color: #d10024;
+}
